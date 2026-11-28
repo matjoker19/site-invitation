@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7eee8">
+  <meta name="description" content="Une petite invitation pour Ambre, avec une grande question et zéro pression.">
+  <title>Une question pour Ambre ✷</title>
+  <style>
+    :root { --ink:#28342c; --muted:#66736a; --paper:#f7eee8; --card:#fffdf8; --coral:#ed795f; --green:#456b50; --line:#e9dfd5; }
+    * { box-sizing:border-box }
+    body { margin:0; min-height:100vh; color:var(--ink); background:var(--paper); font-family: ui-rounded, "Avenir Next", Avenir, system-ui, sans-serif; display:grid; place-items:center; padding:28px 18px; overflow-x:hidden }
+    body:before, body:after { content:""; position:fixed; z-index:-1; border-radius:50%; opacity:.6; filter:blur(1px) }
+    body:before { width:340px;height:340px;background:#f4d9c9;top:-145px;right:-110px }
+    body:after { width:260px;height:260px;background:#dfe9d7;bottom:-120px;left:-85px }
+    .wrap { width:min(100%,590px) }
+    .topline { display:flex;justify-content:space-between;align-items:center;margin:0 5px 14px;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700 }
+    .stamp { border:1px solid #d7c8bb;border-radius:99px;padding:7px 11px;letter-spacing:.08em;color:inherit;text-decoration:none;cursor:pointer;transition:border-color .2s,background .2s,transform .2s }
+    a.stamp:hover { border-color:rgba(255,255,255,.48);background:rgba(255,255,255,.09);transform:translateY(-1px) }
+    .card { background:var(--card);border:1px solid rgba(75,62,47,.08);border-radius:28px;padding:clamp(26px,7vw,54px);box-shadow:0 24px 70px rgba(74,54,38,.10);position:relative;overflow:hidden }
+    .card:after { content:"✳";position:absolute;right:27px;top:20px;color:#e6a88e;font-size:27px;transform:rotate(12deg) }
+    .eyebrow { color:var(--coral);font-size:13px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;margin:0 0 14px }
+    .hero-row { display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 20px }
+    h1 { font-family: Georgia, "Times New Roman", serif;font-size:clamp(42px,11vw,68px);letter-spacing:-.055em;line-height:.98;margin:0;font-weight:500 }
+    h1 .question-word { color:var(--coral);font-style:italic }
+    .title-aside { margin:-9px 0 20px;color:#a8aab2;font-size:11px;line-height:1.4;font-style:italic }
+    .title-glass { display:inline-block;padding:8px 16px 12px;margin:-8px -16px -12px;border-radius:24px;border:1px solid rgba(255,255,255,.42);background:linear-gradient(155deg,rgba(255,255,255,.24),rgba(255,255,255,.045) 56%,rgba(255,255,255,.10));backdrop-filter:blur(28px) saturate(1.65);-webkit-backdrop-filter:blur(28px) saturate(1.65);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(255,255,255,.08),inset 2px 0 0 rgba(255,255,255,.12),0 20px 42px rgba(0,0,0,.35),0 5px 12px rgba(0,0,0,.28);transform:perspective(800px) rotateX(calc(5deg + var(--tilt-x,0deg))) rotateY(calc(-2.5deg + var(--tilt-y,0deg))) translateZ(calc(12px + var(--lift,0px)));transform-style:preserve-3d;transition:transform .26s cubic-bezier(.2,.75,.25,1);text-shadow:0 1px 0 rgba(255,255,255,.12) }
+    .card > * { position:relative;z-index:2 }
+    .rose-plant { position:absolute!important;z-index:1!important;right:-18px;bottom:-14px;width:min(65%,260px);height:auto;max-height:55%;object-fit:contain;object-position:center bottom;opacity:.88;pointer-events:none;clip-path:inset(100% 0 0 0);filter:drop-shadow(0 8px 18px rgba(231,63,93,.22)) }
+    html.motion-ok .rose-plant { animation:rose-grow 5.2s 1s cubic-bezier(.2,.7,.2,1) forwards }
+    html:not(.motion-ok) .rose-plant { clip-path:inset(0) }
+    @keyframes rose-grow { to {clip-path:inset(0)} }
+    .kitty-scene { position:relative;flex:0 0 clamp(76px,18vw,102px);margin:0 8px 0 0;transform:translate(9px,6px) }
+    .kitty-frame { width:100%;aspect-ratio:1;display:grid;place-items:center;padding:8px;border-radius:18px;border:1px solid rgba(255,255,255,.38);background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.035));backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.48),0 8px 25px rgba(0,0,0,.22);overflow:hidden }
+    .kitty-frame svg { width:100%;height:100%;filter:drop-shadow(0 3px 7px rgba(0,0,0,.16)) }
+    .kitty-wink-trigger { cursor:pointer }
+    .kitty-wink-trigger:hover { transform:none;filter:brightness(1.08) }
+    .kitty-eye-wink { transform-box:fill-box;transform-origin:center }
+    .kitty-smile { fill:none;stroke:#35373d;stroke-width:1.6;stroke-linecap:round;opacity:0;transform:scale(.55);transform-origin:center;transition:opacity .2s ease,transform .28s cubic-bezier(.16,1,.3,1) }
+    .kitty-scene.is-smiling .kitty-smile { opacity:1;transform:scale(1) }
+    .kiss-rain { position:fixed;inset:0;z-index:120;overflow:hidden;pointer-events:none }
+    .kiss-drop { position:absolute;top:-12vh;left:var(--kiss-x);font-size:var(--kiss-size);line-height:1;filter:drop-shadow(0 3px 7px rgba(0,0,0,.28));animation:kiss-fall var(--kiss-duration) cubic-bezier(.25,.65,.45,1) var(--kiss-delay) both }
+    @keyframes kiss-fall { 0%{transform:translate3d(0,-8vh,0) rotate(var(--kiss-rotate-start));opacity:0} 10%{opacity:1} 85%{opacity:1} 100%{transform:translate3d(var(--kiss-drift),115vh,0) rotate(var(--kiss-rotate-end));opacity:0} }
+    @media (prefers-reduced-motion: reduce) { .kiss-drop { animation-duration:.01ms } }
+    .kitty-scene.is-winking { animation:kitty-recoil .78s cubic-bezier(.18,.78,.28,1) both }
+    .kitty-scene.is-winking .kitty-eye-wink { animation:kitty-wink .78s ease-in-out both }
+    @keyframes kitty-recoil { 0%{transform:translate(9px,6px) perspective(800px) translateZ(0) rotateX(0) scale(1)} 19%{transform:translate(9px,6px) perspective(800px) translateZ(-42px) rotateX(-12deg) scale(.9)} 46%{transform:translate(9px,6px) perspective(800px) translateZ(13px) rotateX(5deg) scale(1.06)} 70%{transform:translate(9px,6px) perspective(800px) translateZ(-5px) rotateX(-2deg) scale(.98)} 100%{transform:translate(9px,6px) perspective(800px) translateZ(0) rotateX(0) scale(1)} }
+    @keyframes kitty-wink { 0%,16%,100%{transform:scaleY(1)} 23%,39%{transform:scaleY(.08)} 48%,68%{transform:scaleY(1)} }
+    .camera-icon { position:absolute;z-index:2;right:-20px;top:-20px;font-size:25px;line-height:1;transform:rotate(-12deg);filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));animation:camera-click 5.6s ease-in-out infinite }
+    .camera-trigger { width:auto;margin:0;padding:0;border:0;background:transparent;cursor:pointer }
+    .camera-trigger:hover { transform:rotate(-12deg) scale(1.05);filter:drop-shadow(0 4px 9px rgba(0,0,0,.55)) }
+    .camera-icon:after { content:"";position:absolute;width:20px;height:20px;right:19px;top:13px;border-radius:50%;background:rgba(255,255,255,.9);filter:blur(8px);opacity:0;animation:camera-flash 5.6s ease-out infinite }
+    @keyframes camera-click { 0%,72%,100%{transform:rotate(-12deg) scale(1)} 75%{transform:rotate(-8deg) scale(.88)} 78%{transform:rotate(-12deg) scale(1)} }
+    @keyframes camera-flash { 0%,72%,100%{opacity:0} 74%{opacity:.95} 80%{opacity:0} }
+    .photo-dialog { width:min(90vw,520px);max-width:none;max-height:88vh;padding:0;border:1px solid rgba(255,255,255,.28);border-radius:26px;color:#f5f5f7;background:rgba(24,25,30,.82);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);box-shadow:0 35px 100px rgba(0,0,0,.55);overflow:hidden }
+    .photo-dialog[open] { animation:pop .28s cubic-bezier(.2,.75,.25,1) }
+    .photo-dialog::backdrop { background:rgba(4,5,8,.74);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px) }
+    .photo-toolbar { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid rgba(255,255,255,.12);font-size:13px;color:#c8c9ce }
+    .photo-close,.photo-save { width:auto;text-align:center;padding:8px 13px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09);color:#fff;border-radius:999px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-weight:700 }
+    .photo-close { font-size:20px;line-height:1;padding:5px 11px }
+    .photo-mat { display:grid;place-items:center;padding:clamp(16px,5vw,28px);max-height:calc(88vh - 64px) }
+    .photo-mat img { display:block;max-width:100%;max-height:calc(88vh - 120px);object-fit:contain;border-radius:8px;box-shadow:0 14px 42px rgba(0,0,0,.35) }
+    .camera-flash { position:fixed;inset:0;z-index:100;background:white;opacity:0;pointer-events:none }
+    .camera-flash.fire { animation:flash-pop .38s ease-out }
+    @keyframes flash-pop { 0%{opacity:0} 14%{opacity:.92} 100%{opacity:0} }
+    .intro { color:#536057;font-size:17px;line-height:1.65;margin:0;max-width:42ch }
+    .intro-aside { margin:2px 0 0;color:#a8aab2;font-size:11px;line-height:1.4;font-style:italic }
+    .note { position:relative;z-index:3;display:flex;gap:13px;align-items:flex-start;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.035) 55%,rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:15px 17px;margin:25px 0 26px;color:#e7e8ee;font-size:15px;line-height:1.5;backdrop-filter:blur(5px) saturate(1.65);-webkit-backdrop-filter:blur(5px) saturate(1.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.05),0 12px 30px rgba(0,0,0,.2);overflow:hidden }
+    .note:before { content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.16),transparent 36%,rgba(255,255,255,.035) 68%,rgba(255,255,255,.10));z-index:0 }
+    .note > * { position:relative;z-index:1 }
+    .note .emoji { font-size:22px;line-height:1.2 }
+    .note strong { color:var(--ink) }
+    .question { margin:0 0 15px;font-family:Georgia,serif;font-size:22px }
+    .actions { display:grid;gap:10px }
+    button { width:100%;font:inherit;font-weight:750;border:0;border-radius:14px;padding:15px 18px;cursor:pointer;transition:transform .15s,filter .15s;text-align:left }
+    button:hover { transform:translateY(-2px);filter:brightness(.98) }
+    button:focus-visible { outline:3px solid #253b2b;outline-offset:3px }
+    .choice-wrap { position:relative;border-radius:14px;isolation:isolate }
+    .choice-wrap:before { content:"";position:absolute;z-index:0;pointer-events:none;inset:8px 14px;border-radius:inherit;filter:blur(14px);opacity:.8 }
+    .yes-glow:before { background:rgba(69,107,80,.42);opacity:.55;filter:blur(22px) }
+    .maybe-glow:before { background:rgba(237,160,126,.36);opacity:.5;filter:blur(22px) }
+    .yes,.maybe { position:relative;z-index:1;border:1px solid rgba(255,255,255,.92);background:radial-gradient(ellipse at var(--shine-x,50%) var(--shine-y,8%),rgba(255,255,255,.8),rgba(255,255,255,.22) 42%,rgba(255,255,255,.07) 78%),linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.09));backdrop-filter:blur(28px) saturate(1.9);-webkit-backdrop-filter:blur(28px) saturate(1.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(45,48,43,.08),0 5px 13px rgba(67,54,43,.09);transform:translate(var(--move-x,0px),var(--move-y,0px));transition:transform .24s cubic-bezier(.2,.75,.25,1),left .16s ease-out,top .16s ease-out,background .18s ease }
+    .yes { color:#26372b;display:flex;justify-content:space-between;align-items:center }
+    .maybe { color:#563b31 }
+    .yes:hover,.maybe:hover { transform:translate(var(--move-x,0px),calc(var(--move-y,0px) - 2px));box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(45,48,43,.09),0 13px 28px rgba(67,54,43,.16) }
+    .no { background:transparent;color:#687269;padding:11px 18px;font-weight:600 }
+    .no-playground { min-height:48px;position:relative }
+    .no { position:relative;width:auto;max-width:calc(100vw - 36px);color:#171a18;background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.78);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(54,61,56,.08),0 8px 24px rgba(52,45,39,.13);transition:left .16s ease-out,top .16s ease-out,background .18s ease;z-index:3 }
+    .no:hover { background:rgba(255,255,255,.72) }
+    .no.is-running { position:fixed;z-index:20;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(54,61,56,.08),0 14px 32px rgba(52,45,39,.2) }
+    .no-basic { width:auto;background:rgba(255,255,255,.58);color:#687269;padding:5px 10px;font-size:11px;font-weight:700;border:1px solid rgba(85,98,88,.22);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.85) }
+    .no-basic { position:relative }
+    .button-leaf { position:absolute;z-index:3;top:-5px;left:7px;width:34px;height:29px;overflow:visible;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.38));transform:rotate(-12deg);animation:leaf-sway 4.4s ease-in-out infinite }
+    @keyframes leaf-sway { 0%,100%{transform:rotate(-12deg)} 50%{transform:rotate(-3deg) translateY(-2px)} }
+    .reply { display:none;margin-top:15px;border-radius:14px;padding:15px 16px;background:#edf3e9;color:#304735;line-height:1.55 }
+    .reply.show { display:block;animation:pop .25s ease-out }
+    .planner { display:none;margin-top:16px;padding:18px;background:#fff9f3;border:1px solid var(--line);border-radius:16px }
+    .planner.show { display:block;animation:pop .25s ease-out }
+    .planner label { display:block;font-weight:750;font-size:14px;margin:0 0 7px }
+    .planner input,.planner select { width:100%;padding:12px 13px;margin:0 0 15px;border:1px solid #d8d0c6;border-radius:10px;background:#fff;color:var(--ink);font:inherit }
+    .planner .calendar-button { margin-top:2px;background:var(--green);color:#fff;text-align:center }
+    .planner-help { margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.45 }
+    .footer { text-align:center;color:#798078;font-size:12px;margin:17px 10px 0;line-height:1.5 }
+    @keyframes pop { from {opacity:0;transform:translateY(5px)} to {opacity:1;transform:translateY(0)} }
+    :root { --ink:#f5f5f7;--muted:#a4a6ad;--paper:#090a0c;--card:#17181c;--coral:#f0a48f;--green:#477c68;--line:rgba(255,255,255,.14) }
+    html { scroll-behavior:auto }
+    body { display:block;padding:0 18px;color:var(--ink);background:radial-gradient(ellipse 58% 48% at 12% 8%,rgba(52,111,255,.38),transparent 72%),radial-gradient(ellipse 48% 42% at 88% 24%,rgba(170,76,255,.30),transparent 70%),radial-gradient(ellipse 54% 46% at 62% 92%,rgba(20,205,186,.22),transparent 72%),#090a0c }
+    body:before { background:#416aff;opacity:.32;filter:blur(76px) }
+    body:after { background:#bd4ce0;opacity:.26;filter:blur(76px) }
+    .topline,.footer { color:#92949c }
+    .stamp { border-color:rgba(255,255,255,.18) }
+    .card { background:rgba(22,23,27,.78);border-color:rgba(255,255,255,.10);backdrop-filter:blur(34px) saturate(1.15);-webkit-backdrop-filter:blur(34px) saturate(1.15);box-shadow:0 28px 90px rgba(0,0,0,.48) }
+    .card:after { color:rgba(255,255,255,.36) }
+    .intro { color:#c3c5cc }
+    .note { background:rgba(255,255,255,.055);color:#c4c7ce;border:1px solid rgba(255,255,255,.07) }
+    .note strong,.question { color:#f4f4f6 }
+    .yes { color:#fbfbfc }
+    .maybe { color:#fbf5f3 }
+    .yes,.maybe { border-color:rgba(255,255,255,.48);background:radial-gradient(ellipse at var(--shine-x,50%) var(--shine-y,8%),rgba(255,255,255,.44),rgba(255,255,255,.12) 42%,rgba(255,255,255,.025) 78%),linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.24),0 7px 24px rgba(0,0,0,.20) }
+    .yes:hover,.maybe:hover { box-shadow:inset 0 1px 0 rgba(255,255,255,.68),inset 0 -1px 0 rgba(0,0,0,.24),0 13px 32px rgba(0,0,0,.3) }
+    .no { color:#fff;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.76);box-shadow:inset 0 1px 0 rgba(255,255,255,.76),inset 0 -1px 0 rgba(0,0,0,.22),0 8px 24px rgba(0,0,0,.38) }
+    .no:hover { background:rgba(255,255,255,.17) }
+    .no.is-running { box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(0,0,0,.22),0 14px 32px rgba(0,0,0,.42) }
+    .no-basic { color:#e7e8eb;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12) }
+    .reply { background:rgba(82,132,103,.16);border:1px solid rgba(127,189,151,.18);color:#dcefe2 }
+    .planner { background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.13) }
+    .planner label { color:#ededf0 }
+    .planner input,.planner select { color:#f4f4f6;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.17);color-scheme:dark }
+    .planner-help { color:#a9abb2 }
+    .card { background:rgba(22,23,27,.88);border-color:rgba(255,255,255,.11);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 34px 100px rgba(0,0,0,.5),0 10px 26px rgba(52,91,205,.10);transform:perspective(1500px) rotateX(1deg);transform-style:preserve-3d }
+    .stamp { background:rgba(255,255,255,.035);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.12) }
+    .note { position:relative;z-index:3;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.035) 55%,rgba(255,255,255,.08));border-color:rgba(255,255,255,.25);backdrop-filter:blur(5px) saturate(1.65);-webkit-backdrop-filter:blur(5px) saturate(1.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.05),0 12px 30px rgba(0,0,0,.2) }
+    .reply { background:rgba(82,132,103,.12);border-color:rgba(127,189,151,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.05) }
+    .planner { background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.05) }
+    .planner input,.planner select { background:rgba(255,255,255,.09);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.025) }
+    .planner .calendar-button { color:#f4f7f5;background:linear-gradient(180deg,rgba(255,255,255,.21),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(28px) saturate(1.8);-webkit-backdrop-filter:blur(28px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.72),inset 0 -1px 0 rgba(0,0,0,.24),0 8px 24px rgba(0,0,0,.25) }
+    main.wrap { margin:28px auto clamp(88px,14vh,128px) }
+    .scroll-cue { position:fixed;z-index:30;left:50%;bottom:18px;transform:translate(-50%,10px);display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(20,22,28,.72);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 28px rgba(0,0,0,.35);color:#f5f5f7;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.04em;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,transform .3s,visibility .3s }
+    .scroll-cue.is-ready { opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0) }
+    .scroll-cue .arrow { font-size:20px;line-height:.8;animation:cue-bob 1.2s ease-in-out infinite }
+    .scroll-cue.is-hidden { opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,12px) }
+    @keyframes cue-bob { 0%,100%{transform:translateY(-2px)} 50%{transform:translateY(4px)} }
+    .common-screen { position:relative;min-height:100svh;display:grid;place-items:center;padding:36px 0 72px }
+    .common-screen>.footer { position:absolute;bottom:18px;left:0;right:0;margin:0 }
+    .back-cue { position:fixed;z-index:35;top:13px;left:50%;display:flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:rgba(20,22,28,.76);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 9px 30px rgba(0,0,0,.4);color:#f5f5f7;text-decoration:none;font-size:12px;font-weight:750;opacity:0;pointer-events:none;transform:translate(-50%,-9px);transition:opacity .22s,transform .22s }
+    .back-cue.is-visible,.back-cue:focus-visible { opacity:1;pointer-events:auto;transform:translate(-50%,0) }
+    .common-panel { position:relative;overflow:hidden;width:min(100%,760px);min-height:min(62vh,560px);display:flex;flex-direction:column;justify-content:center;padding:clamp(30px,8vw,76px);border-radius:32px;border:1px solid rgba(255,255,255,.16);background:radial-gradient(ellipse at 82% 18%,rgba(76,110,255,.18),transparent 50%),linear-gradient(145deg,rgba(27,29,36,.92),rgba(14,15,20,.88));box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 35px 100px rgba(0,0,0,.44);transform:perspective(1400px) rotateX(1deg) }
+    .common-kicker { margin:0 0 18px;color:#aab8ff;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:800 }
+    .common-panel h2 { margin:0 0 20px;font:500 clamp(54px,12vw,100px)/.95 Georgia,serif;letter-spacing:-.06em }
+    .common-panel h2 span { color:#f0a48f;font-style:italic }
+    .common-options { display:grid;gap:12px;margin-top:30px }
+    .common-choice { position:relative;z-index:1;min-height:62px;padding:16px 20px;border:1px solid rgba(255,255,255,.17);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));color:#f3f4f8;font-size:17px;font-weight:700;backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 8px 24px rgba(0,0,0,.18);transition:transform .28s cubic-bezier(.16,1,.3,1),border-color .25s,background .25s,box-shadow .25s,min-height .48s cubic-bezier(.16,1,.3,1),padding .48s cubic-bezier(.16,1,.3,1) }
+    .common-choice:hover { transform:translateY(-3px);border-color:rgba(174,188,255,.5);background:linear-gradient(145deg,rgba(174,188,255,.15),rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 30px rgba(0,0,0,.28) }
+    .common-choice[aria-pressed="true"] { border-color:rgba(190,202,255,.68);background:linear-gradient(145deg,rgba(131,151,255,.23),rgba(255,255,255,.055));box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 0 0 1px rgba(174,188,255,.1),0 12px 34px rgba(89,108,220,.18) }
+    .common-choice.is-transforming { pointer-events:none;animation:choice-flip .62s cubic-bezier(.2,.75,.25,1) both }
+    .common-choice.is-transformed { font-size:15px;line-height:1.35 }
+    .common-choice.is-transformed[data-topic="musique"],.common-choice.is-transformed[data-topic="etude"] { min-height:112px;padding-top:22px;padding-bottom:22px }
+    @keyframes choice-flip { 0%{transform:perspective(700px) rotateX(0) scale(1);opacity:1} 44%{transform:perspective(700px) rotateX(86deg) scale(.96);opacity:.15} 56%{transform:perspective(700px) rotateX(-86deg) scale(.96);opacity:.15} 100%{transform:perspective(700px) rotateX(0) scale(1);opacity:1} }
+    .story-rail { display:flex;align-items:stretch;width:calc(100% + 36px);margin-left:-18px;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none }
+    .story-rail::-webkit-scrollbar { display:none }
+    .home-screen { flex:0 0 100%;width:100%;min-height:100svh;display:flex;justify-content:center;align-items:flex-start;scroll-snap-align:start }
+    .film-gallery { display:none;flex:0 0 100%;width:100%;min-height:100svh;align-items:center;justify-content:center;padding:40px 18px 70px;scroll-snap-align:start }
+    .film-gallery.is-unlocked { display:flex;animation:film-arrive .9s cubic-bezier(.16,1,.3,1) both }
+    @keyframes film-arrive { from{opacity:0;transform:translateY(44px) scale(.97);filter:blur(9px)} to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)} }
+    .film-gallery-inner { width:min(100%,590px);margin:0 auto }
+    .film-heading { display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 18px }
+    .film-heading p { margin:0 0 7px;color:#aebcff;text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:800 }
+    .film-heading h2 { margin:0;font-size:clamp(25px,5vw,38px);letter-spacing:-.04em }
+    .film-heading small { color:#9295a0;font-size:12px;white-space:nowrap }
+    .film-back { width:auto;margin:0 0 18px;padding:8px 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.055);color:#c8cad2;font-size:12px }
+    .film-controls { display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 12px }
+    .film-controls span { min-width:44px;color:#9b9eaa;text-align:center;font-size:12px;font-variant-numeric:tabular-nums }
+    .film-controls button { display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.07);color:#f5f5f7;font-size:19px }
+    .film-controls button:disabled { opacity:.35;cursor:default }
+    .film-track { display:flex;gap:16px;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;padding:2px 1px 12px;scrollbar-color:rgba(255,255,255,.28) rgba(255,255,255,.06);scrollbar-width:thin }
+    .film-card { flex:0 0 100%;height:clamp(620px,86svh,760px);display:flex;flex-direction:column;gap:15px;padding:clamp(22px,5vw,34px);border:1px solid rgba(255,255,255,.14);border-radius:28px;background:linear-gradient(145deg,rgba(29,31,39,.94),rgba(15,16,21,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 28px 75px rgba(0,0,0,.4);scroll-snap-align:start }
+    .film-card-kicker { display:flex;justify-content:space-between;gap:12px;color:#a4a7b1;font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase }
+    .poster-placeholder { position:relative;flex:1;min-height:330px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:radial-gradient(ellipse at 73% 25%,rgba(255,255,255,.28),transparent 30%),linear-gradient(145deg,var(--poster-a),var(--poster-b));isolation:isolate }
+    .film-poster { flex:1 1 0;width:auto;max-width:100%;min-height:330px;aspect-ratio:2/3;align-self:center;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:linear-gradient(145deg,#251b2b,#11141d) }
+    .film-poster img { display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 26px rgba(0,0,0,.36)) }
+    .poster-placeholder:before,.poster-placeholder:after { content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px) }
+    .poster-placeholder:before { width:70%;aspect-ratio:1;left:-10%;top:16%;background:radial-gradient(circle at 65% 35%,rgba(255,255,255,.48),rgba(255,255,255,.06) 48%,transparent 70%) }
+    .poster-placeholder:after { width:95%;height:52%;right:-22%;bottom:-13%;border:1px solid rgba(255,255,255,.22);background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(0,0,0,.24));transform:rotate(-18deg) }
+    .poster-placeholder span { padding:11px 15px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(10,11,15,.2);color:rgba(255,255,255,.9);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px) }
+    .poster-one { --poster-a:#5c315f;--poster-b:#172f50 }
+    .poster-two { --poster-a:#20545b;--poster-b:#27213f }
+    .poster-three { --poster-a:#96543e;--poster-b:#312747 }
+    .film-card h3 { margin:0;color:#f4f4f7;font-size:21px;letter-spacing:-.02em }
+    .film-card p { margin:0;color:#9fa2ad;font-size:13px;line-height:1.5 }
+    .film-link { align-self:flex-start;color:#bac5ff;text-decoration:none;font-size:13px;font-weight:750 }
+    .film-link:hover { text-decoration:underline }
+    .film-continue { display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:17px;padding:14px 17px;border:1px solid rgba(255,255,255,.15);border-radius:15px;background:rgba(255,255,255,.055);color:#e6e8f3;text-align:left;font-size:14px }
+    .calendar-screen { position:relative;min-height:100svh;display:grid;place-items:center;padding:48px 18px 72px;isolation:isolate }
+    .calendar-screen:before { content:"";position:absolute;z-index:-1;width:min(75vw,720px);aspect-ratio:1;right:-18%;top:3%;border-radius:50%;background:radial-gradient(circle,rgba(80,118,255,.27),rgba(159,89,255,.12) 42%,transparent 72%);filter:blur(24px);pointer-events:none }
+    .calendar-panel { width:min(100%,690px);padding:clamp(26px,6vw,54px);border:1px solid rgba(255,255,255,.14);border-radius:32px;background:linear-gradient(145deg,rgba(31,33,40,.82),rgba(16,17,22,.78));backdrop-filter:blur(32px) saturate(1.35);-webkit-backdrop-filter:blur(32px) saturate(1.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 36px 100px rgba(0,0,0,.48) }
+    .calendar-back { width:auto;margin:0 0 34px;padding:8px 12px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(255,255,255,.055);color:#d4d6dc;font-size:13px;font-weight:650 }
+    .calendar-kicker { margin:0 0 12px;color:#aebcff;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800 }
+    .calendar-panel h2 { margin:0;font-size:clamp(34px,7vw,54px);line-height:1.05;letter-spacing:-.045em;font-weight:650 }
+    .calendar-intro { margin:14px 0 28px;color:#aeb1ba;font-size:16px;line-height:1.6;max-width:44ch }
+    .calendar-screen .planner { display:block;margin:0;padding:0;border:0;background:transparent;box-shadow:none;animation:none }
+    .calendar-screen .planner label { margin:0 0 9px;color:#e9eaf0;font-size:14px }
+    .calendar-screen .planner input,.calendar-screen .planner select { min-height:54px;padding:14px 15px;margin:0 0 22px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:#f5f5f7;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px) }
+    .calendar-screen .planner-help { margin:0 0 18px;color:#989ba5;font-size:13px;line-height:1.55 }
+    .calendar-screen .planner .calendar-button { min-height:54px;margin:0;text-align:center;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.07));color:#f7f7fa;box-shadow:inset 0 1px 0 rgba(255,255,255,.23),0 10px 28px rgba(0,0,0,.24) }
+    .calendar-footnote { margin:18px 0 0;color:#7f828c;font-size:12px;line-height:1.5 }
+    .calendar-status { display:none;margin:16px 0 0;padding:12px 14px;border:1px solid rgba(130,207,161,.22);border-radius:14px;background:rgba(87,155,113,.11);color:#d6f0df;font-size:14px;line-height:1.5 }
+    .calendar-status.show { display:block;animation:pop .25s ease-out }
+    .field-label { display:block;margin:0 0 9px;color:#e9eaf0;font-size:14px;font-weight:750 }
+    .picker-trigger { display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:54px;margin:0 0 22px;padding:14px 15px;border:1px solid rgba(255,255,255,.15);border-radius:14px;background:rgba(255,255,255,.07);color:#f5f5f7;text-align:left;font-weight:500;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12) }
+    .picker-trigger svg { width:20px;height:20px;flex:none;color:#c9cbd3 }
+    .picker-dialog { width:min(92vw,410px);max-width:none;max-height:min(88svh,720px);padding:22px;border:1px solid rgba(255,255,255,.16);border-radius:26px;color:#f5f5f7;background:linear-gradient(145deg,rgba(34,36,44,.97),rgba(17,18,23,.97));box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 30px 90px rgba(0,0,0,.6);backdrop-filter:blur(34px) saturate(1.35);-webkit-backdrop-filter:blur(34px) saturate(1.35) }
+    .picker-dialog[open] { animation:pop .22s cubic-bezier(.2,.75,.25,1) }
+    .picker-dialog::backdrop { background:rgba(3,4,8,.66);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px) }
+    .picker-heading { display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px }
+    .picker-heading h3 { margin:0;font-size:18px;letter-spacing:-.02em }
+    .picker-close { width:auto;padding:7px 11px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(255,255,255,.06);color:#d9dbe2;font-size:12px }
+    .month-control { display:flex;align-items:center;justify-content:space-between;margin:0 0 15px }
+    .month-control h4 { margin:0;font-size:17px;text-transform:capitalize }
+    .month-arrows { display:flex;gap:8px }
+    .month-arrows button { display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:50%;background:rgba(255,255,255,.06);color:#f4f4f7;font-size:18px }
+    .month-arrows button:disabled { opacity:.3;cursor:default }
+    .weekdays,.date-grid { display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center }
+    .weekdays { margin-bottom:5px;color:#8f929d;font-size:11px;font-weight:700;text-transform:uppercase }
+    .weekdays span { padding:7px 0 }
+    .date-grid { grid-auto-rows:42px }
+    .date-grid .empty-day { display:block }
+    .date-grid .calendar-day { display:grid;place-items:center;width:40px;height:40px;margin:auto;padding:0;border:1px solid transparent;border-radius:50%;background:transparent;color:#edeef2;text-align:center;font-size:14px;font-weight:550 }
+    .date-grid .calendar-day:hover:not(:disabled) { background:rgba(255,255,255,.10) }
+    .date-grid .calendar-day:disabled { color:#5e6068;cursor:default }
+    .date-grid .calendar-day.is-today { border-color:rgba(174,188,255,.5);color:#bdc8ff }
+    .date-grid .calendar-day.is-selected { border-color:transparent;background:#dce2ff;color:#171a24;font-weight:800;box-shadow:0 3px 14px rgba(170,184,255,.25) }
+    .picker-dialog-footer { display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px;padding-top:15px;border-top:1px solid rgba(255,255,255,.10) }
+    .picker-dialog-footer span { color:#aeb1ba;font-size:12px }
+    .picker-done { width:auto;padding:9px 15px;border-radius:999px;background:#e1e5ff;color:#171a24;font-size:13px;font-weight:800 }
+    .time-preview { margin:-2px 0 20px;color:#c4c9e9;text-align:center;font-size:14px;font-variant-numeric:tabular-nums }
+    .time-wheels { position:relative;display:grid;grid-template-columns:1fr 24px 1fr;align-items:center;gap:4px;max-width:290px;margin:0 auto }
+    .time-wheels:before { content:"";position:absolute;z-index:0;left:0;right:0;top:50%;height:44px;transform:translateY(-50%);border:1px solid rgba(255,255,255,.12);border-radius:13px;background:rgba(255,255,255,.065);pointer-events:none }
+    .wheel-column { position:relative;z-index:1;height:220px;overflow-y:auto;overscroll-behavior:contain;padding:88px 0;scroll-snap-type:y mandatory;scrollbar-width:none;mask-image:linear-gradient(transparent 0%,#000 28%,#000 72%,transparent 100%);-webkit-mask-image:linear-gradient(transparent 0%,#000 28%,#000 72%,transparent 100%) }
+    .wheel-column::-webkit-scrollbar { display:none }
+    .wheel-option { display:grid;place-items:center;width:100%;height:44px;padding:0;border:0;border-radius:0;background:transparent;color:#858894;font-size:22px;font-weight:550;font-variant-numeric:tabular-nums;scroll-snap-align:center;transition:color .15s,font-size .15s }
+    .wheel-option.is-current { color:#f7f7fa;font-size:26px;font-weight:750 }
+    .wheel-option:hover { transform:none;filter:none;background:transparent }
+    .wheel-separator { position:relative;z-index:1;color:#c9cbe0;text-align:center;font-size:24px;font-weight:700 }
+    .scroll-in { transition:opacity .85s ease,transform .95s cubic-bezier(.16,1,.3,1),filter .75s ease;transition-delay:var(--reveal-delay,0ms) }
+    .scroll-in:not(.in-view) { opacity:0;transform:translateY(30px) scale(.985);filter:blur(5px) }
+    .page-transition { opacity:0;transform:perspective(1200px) translateY(60px) scale(.96) rotateX(2.5deg);filter:blur(12px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.16,1,.3,1),filter .9s ease;transform-origin:center top;will-change:opacity,transform,filter }
+    .page-transition.is-current { opacity:1;transform:perspective(1200px) translateY(0) scale(1) rotateX(0);filter:blur(0) }
+    @media (hover:none) { .back-cue.is-active { opacity:1;pointer-events:auto;transform:translate(-50%,0) } }
+    @media (max-width:420px) { body {padding:16px 13px}.story-rail{width:calc(100% + 26px);margin-left:-13px}.home-screen{padding-top:0}.film-gallery{padding-inline:13px}.card {border-radius:23px}.topline {font-size:10px}.topline span:not(.stamp){display:none}.title-glass{padding:7px 11px 10px;margin:-7px -11px -10px;border-radius:19px}.kitty-scene{flex-basis:74px;margin-right:9px}.camera-icon{right:-17px;top:-17px;font-size:22px} }
+    @media (prefers-reduced-motion: reduce) { html {scroll-behavior:auto!important} *,*:before,*:after {transition:none!important;animation:none!important}.scroll-in:not(.in-view){opacity:1;transform:none;filter:none}.page-transition{opacity:1;transform:none;filter:none;will-change:auto} }
+  </style>
+</head>
+<body>
+  <div class="story-rail" id="story-rail" aria-label="Pages de l’invitation, défilement horizontal">
+  <div class="home-screen" id="home-screen">
+  <main class="wrap" id="invitation">
+    <div class="topline"><button class="no-basic" data-answer="no"><span>Non, merci.</span><svg class="button-leaf" viewBox="0 0 32 26" aria-hidden="true"><defs><linearGradient id="leaf-fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9dd8a"/><stop offset=".48" stop-color="#5c9d59"/><stop offset="1" stop-color="#276642"/></linearGradient></defs><path d="M2 22C3 9 14 1 30 2 29 17 18 25 2 22Z" fill="url(#leaf-fill)" stroke="#d7edb1" stroke-width=".8"/><path d="M4 21C11 16 19 10 28 4M11 16 10 9M17 12 18 7M14 14 21 17" fill="none" stroke="#e0efc3" stroke-width="1" stroke-linecap="round"/></svg></button><span>Message important-ish</span><a class="stamp" href="#point-commun" aria-label="Aller à la page Point commun">point commun</a></div>
+    <section class="card" aria-labelledby="title">
+      <p class="eyebrow">Ambre Manesi (t’as vu, je l’ai bien écrit !)</p>
+      <img class="rose-plant" src="rose.png" alt="">
+      <div class="hero-row">
+        <h1 id="title"><span class="title-glass">Ceci n’est<br><span class="question-word">pas un date.</span></span></h1>
+        <div class="kitty-scene" aria-label="Petit portrait de Hello Kitty">
+          <button type="button" class="kitty-frame kitty-wink-trigger" aria-label="Faire un clin d’œil à Hello Kitty">
+            <svg viewBox="0 0 100 100" role="img" aria-label="Petit chat blanc avec un nœud rouge">
+              <path d="M22 34 19 12 39 25Q50 21 61 25L81 12 78 35Q88 45 86 61 83 84 50 86 17 84 14 61 12 45 22 34Z" fill="#fff" stroke="#d9dce2" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M61 27Q70 18 77 21L75 34" fill="#fff" stroke="#d9dce2" stroke-width="2"/>
+              <ellipse class="kitty-eye-wink" cx="35" cy="54" rx="2.8" ry="4" fill="#25272c"/><ellipse cx="65" cy="54" rx="2.8" ry="4" fill="#25272c"/>
+              <ellipse cx="50" cy="62" rx="4.2" ry="3" fill="#f0c84b" stroke="#d4a735" stroke-width=".8"/>
+              <path class="kitty-smile" d="M45 70Q50 76 55 70"/>
+              <path d="M19 55 5 51M19 62 4 62M20 69 7 74M81 55 95 51M81 62 96 62M80 69 93 74" fill="none" stroke="#555861" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M72 17C63 7 55 11 58 20 50 13 43 17 48 25L60 32 73 27C81 23 80 16 72 17Z" fill="#ed5d74" stroke="#d94861" stroke-width="1.4" stroke-linejoin="round"/>
+              <circle cx="63" cy="23" r="2" fill="#ffbdcb"/>
+            </svg>
+          </button>
+          <button type="button" class="camera-icon camera-trigger" aria-label="Prendre une photo"><span aria-hidden="true">📸</span></button>
+        </div>
+      </div>
+      <p class="title-aside">enfin je sais pas moi ça me dérange pas après...</p>
+      <p class="intro">(Le timide prend son courage à 2 mains.)</p>
+      <p class="intro-aside">qui tente rien à rien</p>
+      <div class="note"><span class="emoji" aria-hidden="true">🍽️</span><span class="emoji" aria-hidden="true">🎬</span><span><strong>Programme :</strong> restaurant ou cinéma ?</span></div>
+      <h2 class="question">Ça te dirait qu’on aille dîner ensemble ?</h2>
+      <div class="actions" aria-label="Choisis ta réponse">
+        <div class="choice-wrap yes-glow"><button class="yes" data-answer="yes"><span>Oui</span><span aria-hidden="true" style="font-size:16px;line-height:1">😘</span></button></div>
+        <div class="choice-wrap maybe-glow"><button class="maybe" data-answer="maybe">Je préfère le cinéma plutôt que le restaurant</button></div>
+        <div class="no-playground"><button class="no" data-answer="no">Non, cassos</button></div>
+      </div>
+      <div class="reply" id="reply" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+  </div>
+  <section class="film-gallery" id="films" aria-label="Cartes de films à choisir" aria-hidden="true">
+    <div class="film-gallery-inner">
+      <button class="film-back" id="film-back" type="button">← Revenir à l’invitation</button>
+      <header class="film-heading"><div><p>Option cinéma · sélection à venir</p><h2>On choisit le film ?</h2></div><small>Fais défiler les cartes</small></header>
+      <div class="film-controls"><button id="film-previous" type="button" aria-label="Carte précédente" disabled>←</button><span id="film-counter">01 / 03</span><button id="film-next" type="button" aria-label="Carte suivante">→</button></div>
+      <div class="film-track" id="film-track" tabindex="0" aria-label="Galerie de trois affiches provisoires">
+        <article class="film-card" aria-label="Hunger Games : Lever de soleil sur la moisson"><div class="film-card-kicker"><span>Affiche 01</span><span>CGR</span></div><div class="film-poster"><img src="hunger-games-poster.png" alt="Affiche de Hunger Games : Lever de soleil sur la moisson" loading="lazy"></div><h3>Hunger Games : Lever de soleil sur la moisson</h3><p>Le premier choix cinéma de la sélection.</p><a class="film-link" href="https://www.cgrcinemas.fr/evenements/85031-hunger-games-lever-de-soleil-sur-la-moisson/" target="_blank" rel="noopener noreferrer">Voir la fiche CGR ↗</a></article>
+        <article class="film-card" aria-label="Godzilla Minus Zero"><div class="film-card-kicker"><span>Affiche 02</span><span>CGR</span></div><div class="film-poster"><img src="godzilla-minus-zero-poster.png" alt="Affiche de Godzilla Minus Zero" loading="lazy"></div><h3>Godzilla Minus Zero</h3><p>Le deuxième choix cinéma de la sélection.</p><a class="film-link" href="https://www.cgrcinemas.fr/films-a-l-affiche/1000014492-godzilla-minus-zero/" target="_blank" rel="noopener noreferrer">Voir la fiche CGR ↗</a></article>
+        <article class="film-card" aria-label="Dune : Troisième partie"><div class="film-card-kicker"><span>Affiche 03</span><span>Dune</span></div><div class="film-poster"><img src="dune-part-three-poster.png" alt="Affiche de Dune : Troisième partie" loading="lazy"></div><h3>Dune : Troisième partie</h3><p>La conclusion épique de la trilogie.</p></article>
+      </div>
+      <button class="film-continue" id="film-continue" type="button"><span>Continuer vers le calendrier</span><span aria-hidden="true">↓</span></button>
+    </div>
+  </section>
+  </div>
+  <a class="scroll-cue" href="#calendrier" aria-label="Faire défiler vers la page calendrier"><span>La suite</span><span class="arrow" aria-hidden="true">↓</span></a>
+  <section class="calendar-screen" id="calendrier" aria-labelledby="calendar-title">
+    <div class="calendar-panel">
+      <button class="calendar-back" type="button" aria-label="Continuer vers la page Point commun">Point commun <span aria-hidden="true">↓</span></button>
+      <p class="calendar-kicker">Étape 2 · à ton rythme</p>
+      <h2 id="calendar-title">On choisit<br>le moment.</h2>
+      <p class="calendar-intro">Choisis le jour et l’heure qui t’arrangent. Pour le restaurant ou le cinéma, on décidera ensemble.</p>
+      <div class="planner" id="planner">
+        <span class="field-label">Quel jour t’arrangerait ?</span>
+        <button class="picker-trigger" id="date-picker-trigger" type="button" aria-haspopup="dialog" aria-label="Choisir une date"><span id="date-picker-label">Choisir une date</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4M4 9.5h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        <input id="date" type="hidden">
+        <span class="field-label">Et vers quelle heure ?</span>
+        <button class="picker-trigger" id="time-picker-trigger" type="button" aria-haspopup="dialog" aria-label="Choisir l’heure"><span id="time-picker-label">19:00</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <input id="time" type="hidden" value="19:00">
+        <p class="planner-help">Tu pourras ajouter le créneau à ton calendrier Apple après avoir choisi la date.</p>
+        <button class="calendar-button" id="add-calendar">Ajouter au calendrier</button>
+        <p class="calendar-status" id="calendar-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+  <dialog class="picker-dialog" id="date-dialog" aria-labelledby="date-dialog-title">
+    <div class="picker-heading"><h3 id="date-dialog-title">Choisir une date</h3><button class="picker-close" id="date-dialog-close" type="button">Fermer</button></div>
+    <div class="month-control"><h4 id="calendar-month-label"></h4><div class="month-arrows"><button id="month-previous" type="button" aria-label="Mois précédent">‹</button><button id="month-next" type="button" aria-label="Mois suivant">›</button></div></div>
+    <div class="weekdays" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Me</span><span>Je</span><span>Ve</span><span>Sa</span><span>Di</span></div>
+    <div class="date-grid" id="date-grid" role="grid" aria-label="Dates du mois"></div>
+    <div class="picker-dialog-footer"><span id="date-selection-hint">Une soirée, à choisir ensemble</span><button class="picker-done" id="date-dialog-done" type="button">Terminé</button></div>
+  </dialog>
+  <dialog class="picker-dialog" id="time-dialog" aria-labelledby="time-dialog-title">
+    <div class="picker-heading"><h3 id="time-dialog-title">Choisir une heure</h3><button class="picker-close" id="time-dialog-close" type="button">Annuler</button></div>
+    <p class="time-preview" id="time-preview">19:00</p>
+    <div class="time-wheels" aria-label="Roues de sélection de l’heure et des minutes">
+      <div class="wheel-column" id="hour-wheel" role="listbox" aria-label="Heures"></div>
+      <span class="wheel-separator" aria-hidden="true">:</span>
+      <div class="wheel-column" id="minute-wheel" role="listbox" aria-label="Minutes"></div>
+    </div>
+    <div class="picker-dialog-footer"><span>Fais défiler les roues</span><button class="picker-done" id="time-dialog-done" type="button">Terminé</button></div>
+  </dialog>
+  <section class="common-screen" id="point-commun" aria-labelledby="common-title">
+    <div class="common-panel">
+      <p class="common-kicker">Page 3 · à découvrir</p>
+      <h2 id="common-title">Point<br><span>commun.</span></h2>
+      <div class="common-options" aria-label="Choisis un point commun">
+        <button class="common-choice" type="button" data-topic="cinema" aria-pressed="false">🎬 Cinéma</button>
+        <button class="common-choice" type="button" data-topic="musique" aria-pressed="false">🎧 Musique</button>
+        <button class="common-choice" type="button" data-topic="etude" aria-pressed="false">📚 Étude</button>
+      </div>
+    </div>
+    <p class="footer">Promis, aucune relance automatique et aucun piège à bouton. Réponds comme tu le sens. 🌿</p>
+  </section>
+  <a class="back-cue" href="#invitation" aria-label="Revenir à l’invitation"><span aria-hidden="true">↑</span>Retour</a>
+  <dialog class="photo-dialog" id="photo-dialog" aria-label="Photo de Hello Kitty">
+    <div class="photo-toolbar">
+      <button class="photo-close" type="button" aria-label="Fermer">×</button>
+      <span>Photo prise !</span>
+      <button class="photo-save" type="button">Enregistrer</button>
+    </div>
+    <div class="photo-mat"><img src="hello-kitty-photo.png" alt="Hello Kitty tenant un cœur rose"></div>
+  </dialog>
+  <div class="camera-flash" aria-hidden="true"></div>
+  <script>
+    if('scrollRestoration' in history)history.scrollRestoration='manual';
+    window.scrollTo({top:0,left:0,behavior:'auto'});
+    const storyRail=document.querySelector('#story-rail');
+    storyRail.style.scrollBehavior='auto';storyRail.scrollLeft=0;
+    requestAnimationFrame(()=>{window.scrollTo({top:0,left:0,behavior:'auto'});storyRail.scrollLeft=0;storyRail.style.scrollBehavior='';});
+    const reply = document.querySelector('#reply');
+    const planner = document.querySelector('#planner');
+    const calendarStatus=document.querySelector('#calendar-status');
+    const dateInput = document.querySelector('#date');
+    const timeInput = document.querySelector('#time');
+    const today = new Date();
+    const minimumDateKey=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+    const datePickerTrigger=document.querySelector('#date-picker-trigger');
+    const datePickerLabel=document.querySelector('#date-picker-label');
+    const dateDialog=document.querySelector('#date-dialog');
+    const monthLabel=document.querySelector('#calendar-month-label');
+    const dateGrid=document.querySelector('#date-grid');
+    const monthPrevious=document.querySelector('#month-previous');
+    const monthNext=document.querySelector('#month-next');
+    let visibleMonth=new Date(today.getFullYear(),today.getMonth(),1);
+    const dateKey=date=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+    const dateFromKey=value=>{const [year,month,day]=value.split('-').map(Number);return new Date(year,month-1,day);};
+    const prettyDate=value=>dateFromKey(value).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    const syncDateLabel=()=>{datePickerLabel.textContent=dateInput.value?prettyDate(dateInput.value):'Choisir une date';};
+    const renderDateGrid=()=>{
+      monthLabel.textContent=visibleMonth.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+      const firstWeekday=(visibleMonth.getDay()+6)%7;
+      const daysInMonth=new Date(visibleMonth.getFullYear(),visibleMonth.getMonth()+1,0).getDate();
+      const todayMonth=new Date(today.getFullYear(),today.getMonth(),1);
+      monthPrevious.disabled=visibleMonth<=todayMonth;
+      dateGrid.replaceChildren();
+      for(let empty=0;empty<firstWeekday;empty++){
+        const spacer=document.createElement('span');spacer.className='empty-day';spacer.setAttribute('aria-hidden','true');dateGrid.append(spacer);
+      }
+      for(let day=1;day<=daysInMonth;day++){
+        const date=new Date(visibleMonth.getFullYear(),visibleMonth.getMonth(),day);
+        const value=dateKey(date);
+        const button=document.createElement('button');
+        button.type='button';button.className='calendar-day';button.textContent=String(day);
+        button.setAttribute('role','gridcell');button.setAttribute('aria-label',date.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}));
+        if(value===dateKey(today))button.classList.add('is-today');
+        if(value===dateInput.value){button.classList.add('is-selected');button.setAttribute('aria-selected','true');}
+        if(value<minimumDateKey)button.disabled=true;
+        button.addEventListener('click',()=>{dateInput.value=value;syncDateLabel();dateDialog.close();});
+        dateGrid.append(button);
+      }
+    };
+    datePickerTrigger.addEventListener('click',()=>{
+      if(dateInput.value)visibleMonth=new Date(dateFromKey(dateInput.value).getFullYear(),dateFromKey(dateInput.value).getMonth(),1);
+      renderDateGrid();dateDialog.showModal();
+    });
+    document.querySelector('#date-dialog-close').addEventListener('click',()=>dateDialog.close());
+    document.querySelector('#date-dialog-done').addEventListener('click',()=>dateDialog.close());
+    monthPrevious.addEventListener('click',()=>{visibleMonth=new Date(visibleMonth.getFullYear(),visibleMonth.getMonth()-1,1);renderDateGrid();});
+    monthNext.addEventListener('click',()=>{visibleMonth=new Date(visibleMonth.getFullYear(),visibleMonth.getMonth()+1,1);renderDateGrid();});
+    dateDialog.addEventListener('click',event=>{if(event.target===dateDialog)dateDialog.close();});
+    syncDateLabel();
+    const noButton = document.querySelector('.no');
+    const noButtonHome = noButton.parentElement;
+    const glassChoices = [...document.querySelectorAll('.yes,.maybe')];
+    const titleGlass = document.querySelector('.title-glass');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const timePickerTrigger=document.querySelector('#time-picker-trigger');
+    const timePickerLabel=document.querySelector('#time-picker-label');
+    const timeDialog=document.querySelector('#time-dialog');
+    const timePreview=document.querySelector('#time-preview');
+    const hourWheel=document.querySelector('#hour-wheel');
+    const minuteWheel=document.querySelector('#minute-wheel');
+    let [draftHour,draftMinute]=timeInput.value.split(':').map(Number);
+    const formatTime=(hour,minute)=>`${String(hour).padStart(2,'0')}:${String(minute).padStart(2,'0')}`;
+    const updateTimePreview=()=>{timePreview.textContent=formatTime(draftHour,draftMinute);};
+    const buildWheel=(column,values,type)=>{
+      column.replaceChildren();
+      values.forEach(value=>{
+        const option=document.createElement('button');
+        option.type='button';option.className='wheel-option';option.textContent=String(value).padStart(2,'0');option.dataset.value=String(value);option.setAttribute('role','option');
+        option.addEventListener('click',()=>{
+          if(type==='hour')draftHour=value;else draftMinute=value;
+          column.scrollTo({top:values.indexOf(value)*44,behavior:reducedMotion?'auto':'smooth'});
+          markWheelSelection(column,value);updateTimePreview();
+        });
+        column.append(option);
+      });
+    };
+    const markWheelSelection=(column,value)=>column.querySelectorAll('.wheel-option').forEach(option=>{
+      const selected=Number(option.dataset.value)===value;
+      option.classList.toggle('is-current',selected);option.setAttribute('aria-selected',String(selected));
+    });
+    buildWheel(hourWheel,Array.from({length:24},(_,hour)=>hour),'hour');
+    buildWheel(minuteWheel,Array.from({length:12},(_,index)=>index*5),'minute');
+    const positionWheels=()=>{
+      hourWheel.scrollTop=draftHour*44;minuteWheel.scrollTop=(draftMinute/5)*44;
+      markWheelSelection(hourWheel,draftHour);markWheelSelection(minuteWheel,draftMinute);updateTimePreview();
+    };
+    const wheelScrollTimers={hour:null,minute:null};
+    const wheelScrolled=(column,type)=>{
+      clearTimeout(wheelScrollTimers[type]);
+      wheelScrollTimers[type]=setTimeout(()=>{
+        const index=Math.max(0,Math.min(column.children.length-1,Math.round(column.scrollTop/44)));
+        const value=Number(column.children[index].dataset.value);
+        if(type==='hour')draftHour=value;else draftMinute=value;
+        markWheelSelection(column,value);updateTimePreview();
+      },100);
+    };
+    hourWheel.addEventListener('scroll',()=>wheelScrolled(hourWheel,'hour'),{passive:true});
+    minuteWheel.addEventListener('scroll',()=>wheelScrolled(minuteWheel,'minute'),{passive:true});
+    timePickerTrigger.addEventListener('click',()=>{
+      [draftHour,draftMinute]=timeInput.value.split(':').map(Number);positionWheels();timeDialog.showModal();
+    });
+    document.querySelector('#time-dialog-close').addEventListener('click',()=>timeDialog.close());
+    document.querySelector('#time-dialog-done').addEventListener('click',()=>{
+      timeInput.value=formatTime(draftHour,draftMinute);timePickerLabel.textContent=timeInput.value;timeDialog.close();
+    });
+    timeDialog.addEventListener('click',event=>{if(event.target===timeDialog)timeDialog.close();});
+    if (!reducedMotion && 'IntersectionObserver' in window) {
+      const pageObserver=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('is-current',entry.isIntersecting)),{threshold:.12});
+      document.querySelectorAll('#invitation,#calendrier,#point-commun').forEach(page=>{
+        page.classList.add('page-transition');
+        pageObserver.observe(page);
+      });
+      const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('in-view'); revealObserver.unobserve(entry.target); }
+      }), {threshold:.12, rootMargin:'0px 0px -4% 0px'});
+      const revealItems = document.querySelectorAll('.eyebrow,h1,.intro,.intro-aside,.note,.question,.actions,.common-panel,.calendar-panel,.footer');
+      revealItems.forEach((item,index) => {
+        item.classList.add('scroll-in');
+        item.style.setProperty('--reveal-delay', `${Math.min(index*75,450)}ms`);
+        revealObserver.observe(item);
+      });
+    }
+    const scrollCue=document.querySelector('.scroll-cue');
+    const backCue=document.querySelector('.back-cue');
+    const invitationPage=document.querySelector('#invitation');
+    const commonPage=document.querySelector('#point-commun');
+    const calendarPage=document.querySelector('#calendrier');
+    const filmGallery=document.querySelector('#films');
+    const filmBack=document.querySelector('#film-back');
+    const filmTrack=document.querySelector('#film-track');
+    const filmPrevious=document.querySelector('#film-previous');
+    const filmNext=document.querySelector('#film-next');
+    const filmCounter=document.querySelector('#film-counter');
+    const hasFinePointer=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    let onCommonPage=false;
+    const firstPageBottom=()=>invitationPage.getBoundingClientRect().bottom+window.scrollY;
+    const commonPageTop=()=>commonPage.getBoundingClientRect().top+window.scrollY;
+    const calendarPageTop=()=>calendarPage.getBoundingClientRect().top+window.scrollY;
+    const atFirstPageBottom=()=>window.scrollY+window.innerHeight>=firstPageBottom()-3;
+    let allowReturnScroll=false;
+    let lastScrollY=window.scrollY;
+    let scrollingDown=false;
+    const restoreNoButton=()=>{
+      noButtonHome.appendChild(noButton);
+      noButton.classList.remove('is-running');
+      noButton.style.left='';noButton.style.top='';
+      noButton.getAnimations().forEach(animation=>animation.cancel());
+    };
+    const updateScrollState=()=>{
+      const currentY=window.scrollY;
+      if(currentY>lastScrollY+1) scrollingDown=true;
+      else if(currentY<lastScrollY-1) scrollingDown=false;
+      lastScrollY=currentY;
+      const pageTop=calendarPageTop();
+      if(onCommonPage&&!allowReturnScroll&&window.scrollY<pageTop-2){
+        window.scrollTo({top:pageTop,behavior:'auto'});
+        return;
+      }
+      const active=window.scrollY>=pageTop-3;
+      if(active&&!onCommonPage) restoreNoButton();
+      onCommonPage=active;
+      if(allowReturnScroll&&!active) allowReturnScroll=false;
+      const calendarPageVisible=calendarPage.getBoundingClientRect().top<window.innerHeight;
+      const ready=!active&&!filmGallery.classList.contains('is-unlocked')&&!calendarPageVisible&&atFirstPageBottom()&&scrollingDown;
+      scrollCue.classList.toggle('is-ready',ready);
+      scrollCue.classList.toggle('is-hidden',active||filmGallery.classList.contains('is-unlocked'));
+      backCue.classList.toggle('is-active',active);
+      if(active&&!hasFinePointer) backCue.classList.add('is-visible');
+      if(!active) backCue.classList.remove('is-visible');
+    };
+    window.addEventListener('scroll',updateScrollState,{passive:true});
+    window.addEventListener('resize',updateScrollState);
+    updateScrollState();
+    document.addEventListener('pointermove',event=>{
+      if(!onCommonPage||event.pointerType!=='mouse'||!hasFinePointer) return;
+      if(event.clientY<72) backCue.classList.add('is-visible');
+      else if(event.clientY>90&&!backCue.matches(':hover')) backCue.classList.remove('is-visible');
+    });
+    backCue.addEventListener('click',event=>{
+      event.preventDefault();
+      allowReturnScroll=true;
+      onCommonPage=false;
+      backCue.classList.remove('is-visible','is-active');
+      window.scrollTo({top:invitationPage.offsetTop,behavior:reducedMotion?'auto':'smooth'});
+      updateScrollState();
+    });
+    scrollCue.addEventListener('click',event=>{
+      event.preventDefault();
+      if(filmGallery.classList.contains('is-unlocked')||!atFirstPageBottom()) return;
+      window.scrollTo({top:calendarPageTop(),behavior:'auto'});
+    });
+    const updateFilmNavigation=()=>{
+      const step=filmTrack.clientWidth+16;
+      const index=Math.max(0,Math.min(2,Math.round(filmTrack.scrollLeft/step)));
+      filmCounter.textContent=`0${index+1} / 03`;
+      filmPrevious.disabled=index===0;
+      filmNext.disabled=index===2;
+    };
+    filmPrevious.addEventListener('click',()=>filmTrack.scrollBy({left:-(filmTrack.clientWidth+16),behavior:reducedMotion?'auto':'smooth'}));
+    filmNext.addEventListener('click',()=>filmTrack.scrollBy({left:filmTrack.clientWidth+16,behavior:reducedMotion?'auto':'smooth'}));
+    filmTrack.addEventListener('scroll',updateFilmNavigation,{passive:true});
+    filmTrack.addEventListener('wheel',event=>{
+      if(Math.abs(event.deltaY)>Math.abs(event.deltaX)){
+        event.preventDefault();
+        filmTrack.scrollBy({left:event.deltaY,behavior:'auto'});
+      }
+    },{passive:false});
+    filmBack.addEventListener('click',()=>{
+      storyRail.scrollTo({left:0,behavior:reducedMotion?'auto':'smooth'});
+    });
+    document.querySelector('#film-continue').addEventListener('click',()=>{
+      window.scrollTo({top:calendarPageTop(),behavior:reducedMotion?'auto':'smooth'});
+    });
+    window.addEventListener('resize',updateFilmNavigation);
+    document.querySelector('.topline .stamp').addEventListener('click',event=>{
+      event.preventDefault();
+      window.scrollTo({top:commonPageTop(),behavior:reducedMotion?'auto':'smooth'});
+    });
+    document.querySelector('.calendar-back').addEventListener('click',()=>{
+      window.scrollTo({top:commonPageTop(),behavior:reducedMotion?'auto':'smooth'});
+    });
+    // A light, increasing drag near the end of page one marks the transition
+    // while keeping the boundary fully scrollable in both directions.
+    document.addEventListener('wheel',event=>{
+      if(event.defaultPrevented)return;
+      if(event.deltaY<0&&onCommonPage&&window.scrollY+event.deltaY<calendarPageTop()){
+        event.preventDefault();
+        window.scrollTo({top:calendarPageTop(),behavior:'auto'});
+        return;
+      }
+      if(event.deltaY<=0||onCommonPage||filmGallery.classList.contains('is-unlocked')) return;
+      const remaining=firstPageBottom()-(window.scrollY+window.innerHeight);
+      const gap=Math.max(0,calendarPageTop()-firstPageBottom());
+      if(remaining>260||remaining < -gap-2) return;
+      const progress=Math.max(0,Math.min(1,remaining/260));
+      const scrollFactor=.34+.42*progress;
+      event.preventDefault();
+      window.scrollBy({top:event.deltaY*scrollFactor,behavior:'auto'});
+    },{passive:false});
+    let previousTouchY=null;
+    document.addEventListener('touchstart',event=>{previousTouchY=event.touches[0]?.clientY??null;},{passive:true});
+    document.addEventListener('touchmove',event=>{
+      const currentY=event.touches[0]?.clientY;
+      if(currentY==null||previousTouchY==null){previousTouchY=currentY??null;return;}
+      const scrollDelta=previousTouchY-currentY;
+      if(onCommonPage&&scrollDelta<0&&window.scrollY+scrollDelta<calendarPageTop()){
+        event.preventDefault();
+        window.scrollTo({top:calendarPageTop(),behavior:'auto'});
+      }
+      previousTouchY=currentY;
+    },{passive:false});
+    if (!reducedMotion) document.documentElement.classList.add('motion-ok');
+    const photoDialog = document.querySelector('#photo-dialog');
+    const photoImage = photoDialog.querySelector('img');
+    const flash = document.querySelector('.camera-flash');
+    const kittyScene=document.querySelector('.kitty-scene');
+    let kittySmileTimer;
+    let kittyTapCount=0;
+    let kittyTapTimer;
+    let kissRainTimer;
+    const kissRain=document.createElement('div');
+    kissRain.className='kiss-rain';
+    kissRain.setAttribute('aria-hidden','true');
+    document.body.append(kissRain);
+    const triggerKissRain=()=>{
+      kissRain.replaceChildren();
+      const kissCount=reducedMotion?1:24;
+      for(let index=0;index<kissCount;index++){
+        const kiss=document.createElement('span');
+        kiss.className='kiss-drop';
+        kiss.textContent='💋';
+        kiss.style.setProperty('--kiss-x',`${Math.random()*100}%`);
+        kiss.style.setProperty('--kiss-size',`${reducedMotion?20:20+Math.random()*24}px`);
+        kiss.style.setProperty('--kiss-duration',`${reducedMotion ? .01 : 2.2+Math.random()*1.3}s`);
+        kiss.style.setProperty('--kiss-delay',`${reducedMotion?0:Math.random()*.7}s`);
+        kiss.style.setProperty('--kiss-drift',`${Math.random()*150-75}px`);
+        kiss.style.setProperty('--kiss-rotate-start',`${Math.random()*50-25}deg`);
+        kiss.style.setProperty('--kiss-rotate-end',`${Math.random()*220-110}deg`);
+        kissRain.append(kiss);
+      }
+      clearTimeout(kissRainTimer);
+      kissRainTimer=setTimeout(()=>kissRain.replaceChildren(),4200);
+    };
+    document.querySelector('.kitty-wink-trigger').addEventListener('click',()=>{
+      kittyTapCount++;
+      clearTimeout(kittyTapTimer);
+      if(kittyTapCount>=3){kittyTapCount=0;triggerKissRain();}
+      else kittyTapTimer=setTimeout(()=>kittyTapCount=0,1800);
+      kittyScene.classList.add('is-smiling');
+      clearTimeout(kittySmileTimer);
+      kittySmileTimer=setTimeout(()=>kittyScene.classList.remove('is-smiling'),1000);
+      if(reducedMotion)return;
+      kittyScene.classList.remove('is-winking');
+      void kittyScene.offsetWidth;
+      kittyScene.classList.add('is-winking');
+    });
+    kittyScene.addEventListener('animationend',event=>{
+      if(event.animationName==='kitty-recoil')kittyScene.classList.remove('is-winking');
+    });
+    document.querySelector('.camera-trigger').addEventListener('click', () => {
+      flash.classList.remove('fire');
+      void flash.offsetWidth;
+      flash.classList.add('fire');
+      setTimeout(() => { if (!photoDialog.open) photoDialog.showModal(); }, reducedMotion ? 0 : 110);
+    });
+    document.querySelector('.photo-close').addEventListener('click', () => photoDialog.close());
+    photoDialog.addEventListener('click', event => { if (event.target === photoDialog) photoDialog.close(); });
+    photoDialog.querySelector('.photo-save').addEventListener('click', () => {
+      const link=document.createElement('a');
+      link.href=photoImage.src;
+      link.download='hello-kitty-photo.png';
+      link.click();
+    });
+    let lastHopAt = 0;
+    const messages = {
+      yes: 'Trop bien ! ✨ On choisit un resto et une date ensemble, selon ce qui t’arrange.',
+      maybe: 'Mode cinéma activé : fais défiler les affiches pour choisir notre film. 🎬',
+      no: 'Aïe, mérité 😭 Aucun souci, merci d’avoir répondu franchement.'
+    };
+    const bounceButton=(button,intensity=1)=>{
+      if(reducedMotion) return;
+      const lift=22*intensity,scale=1+.08*intensity,tilt=2*intensity;
+      button.animate([
+        {transform:'translateY(0) rotate(0) scale(1)',offset:0},
+        {transform:`translateY(-${lift}px) rotate(-${tilt}deg) scale(${scale})`,offset:.34},
+        {transform:`translateY(${4*intensity}px) rotate(${tilt*.5}deg) scale(${1-.04*intensity})`,offset:.68},
+        {transform:'translateY(0) rotate(0) scale(1)',offset:1}
+      ],{duration:620,easing:'cubic-bezier(.2,.8,.3,1)'});
+    };
+    const topicReplies={
+      cinema:'On aime les films tous les deux.',
+      musique:'Tu kiffes Don Toliver ? C’est qui qui te l’a fait découvrir ? (bo c’est mua)',
+      etude:'Tu veux faire du droit, je veux faire du droit, j’ai le droit de sortir avec toi ?'
+    };
+    document.querySelectorAll('.common-choice').forEach(button=>button.addEventListener('click',()=>{
+      document.querySelectorAll('.common-choice').forEach(choice=>choice.setAttribute('aria-pressed',String(choice===button)));
+      const transformText=()=>{
+        button.textContent=topicReplies[button.dataset.topic];
+        button.classList.add('is-transformed');
+      };
+      if(reducedMotion){transformText();return;}
+      button.classList.remove('is-transformed');
+      button.classList.add('is-transforming');
+      setTimeout(transformText,300);
+      button.addEventListener('animationend',()=>button.classList.remove('is-transforming'),{once:true});
+    }));
+    document.querySelectorAll('[data-answer]').forEach(button => button.addEventListener('click', () => {
+      if(button.matches('.yes,.maybe')) bounceButton(button,.38);
+      if(button.dataset.answer==='yes'){
+        window.scrollTo({top:calendarPageTop(),behavior:reducedMotion?'auto':'smooth'});
+        return;
+      }
+      reply.textContent = messages[button.dataset.answer];
+      reply.classList.add('show');
+      planner.classList.remove('show');
+      dateInput.value = '';
+      if(button.dataset.answer==='maybe'){
+        filmGallery.classList.add('is-unlocked');
+        filmGallery.setAttribute('aria-hidden','false');
+        restoreNoButton();
+        requestAnimationFrame(()=>{
+          updateFilmNavigation();
+          storyRail.scrollTo({left:storyRail.clientWidth,behavior:reducedMotion?'auto':'smooth'});
+          updateScrollState();
+        });
+      }
+    }));
+    document.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse'||onCommonPage) return;
+      if (!reducedMotion) {
+        const r=titleGlass.getBoundingClientRect();
+        const dx=event.clientX-(r.left+r.width/2),dy=event.clientY-(r.top+r.height/2);
+        const distance=Math.hypot(dx,dy),strength=Math.max(0,1-distance/300);
+        const nx=Math.max(-1,Math.min(1,dx/(r.width/2))),ny=Math.max(-1,Math.min(1,dy/(r.height/2)));
+        titleGlass.style.setProperty('--tilt-x',`${-ny*5*strength}deg`);
+        titleGlass.style.setProperty('--tilt-y',`${nx*6*strength}deg`);
+        titleGlass.style.setProperty('--lift',`${8*strength}px`);
+      }
+      if (!reducedMotion) glassChoices.forEach(button => {
+        const r=button.getBoundingClientRect();
+        const cx=r.left+r.width/2, cy=r.top+r.height/2;
+        const dx=event.clientX-cx, dy=event.clientY-cy;
+        const distance=Math.hypot(dx,dy), range=260;
+        const strength=Math.max(0,1-distance/range);
+        const localX=Math.max(-1,Math.min(1,(event.clientX-r.left)/r.width*2-1));
+        const localY=Math.max(-1,Math.min(1,(event.clientY-r.top)/r.height*2-1));
+        button.style.setProperty('--move-x', `${localX*9*strength}px`);
+        button.style.setProperty('--move-y', `${localY*6*strength}px`);
+        button.style.setProperty('--shine-x', `${Math.max(0,Math.min(100,(event.clientX-r.left)/r.width*100))}%`);
+        button.style.setProperty('--shine-y', `${Math.max(0,Math.min(100,(event.clientY-r.top)/r.height*100))}%`);
+      });
+      if(filmGallery.classList.contains('is-unlocked')&&storyRail.scrollLeft>8)return;
+      const rect = noButton.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const dx = centerX - event.clientX;
+      const dy = centerY - event.clientY;
+      if (Math.hypot(dx, dy) > 105 || Date.now() - lastHopAt < 380) return;
+      lastHopAt = Date.now();
+      if (!noButton.classList.contains('is-running')) document.body.appendChild(noButton);
+      noButton.classList.add('is-running');
+      const margin = 12;
+      const maxX = Math.max(margin, window.innerWidth - rect.width - margin);
+      const maxY = Math.max(margin, window.innerHeight - rect.height - margin);
+      const blocked = [...document.querySelectorAll('.topline,.stamp,.eyebrow,h1,.intro,.note,.question,.yes,.maybe,.no-basic,.camera-trigger,.kitty-frame,#reply,#planner,.photo-dialog,.footer,.common-panel h2,.common-copy,.common-options span')]
+        .filter(el => el.offsetWidth && el.offsetHeight)
+        .map(el => { const r=el.getBoundingClientRect(); return {left:r.left-8,right:r.right+8,top:r.top-8,bottom:r.bottom+8}; });
+      const candidates = [];
+      for (let y=margin; y<=maxY; y+=18) for (let x=margin; x<=maxX; x+=18) {
+        const box={left:x,right:x+rect.width,top:y,bottom:y+rect.height};
+        if (blocked.some(r => box.left<r.right && box.right>r.left && box.top<r.bottom && box.bottom>r.top)) continue;
+        const distance=Math.hypot(x+rect.width/2-event.clientX,y+rect.height/2-event.clientY);
+        candidates.push({x,y,distance});
+      }
+      if (!candidates.length) return;
+      const away=candidates.filter(candidate=>candidate.distance>150);
+      const pool=away.length ? away : candidates;
+      const next=pool[Math.floor(Math.random()*pool.length)];
+      noButton.style.left = `${next.x}px`;
+      noButton.style.top = `${next.y}px`;
+      bounceButton(noButton,1.5);
+    });
+    window.addEventListener('resize', () => {
+      if (!noButton.classList.contains('is-running')) return;
+      const rect = noButton.getBoundingClientRect();
+      noButton.style.left = `${Math.max(12, Math.min(rect.left, window.innerWidth - rect.width - 12))}px`;
+      noButton.style.top = `${Math.max(12, Math.min(rect.top, window.innerHeight - rect.height - 12))}px`;
+    });
+    document.querySelector('#add-calendar').addEventListener('click', () => {
+      if (!dateInput.value) {
+        datePickerTrigger.focus();
+        datePickerTrigger.click();
+        return;
+      }
+      const [year, month, day] = dateInput.value.split('-');
+      const [hour, minute] = timeInput.value.split(':');
+      const start = new Date(Number(year), Number(month)-1, Number(day), Number(hour), Number(minute));
+      const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+      const stamp = d => `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}00`;
+      const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invitation//FR','CALSCALE:GREGORIAN','BEGIN:VEVENT',`UID:date-${Date.now()}@invitation.local`,`DTSTAMP:${stamp(new Date())}`,`DTSTART:${stamp(start)}`,`DTEND:${stamp(end)}`,'SUMMARY:Dîner avec Ambre','LOCATION:Restaurant à choisir ensemble','DESCRIPTION:Un dîner et une bonne conversation. Le restaurant sera choisi ensemble.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar;charset=utf-8'}));
+      link.download = 'diner-avec-ambre.ics';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      calendarStatus.textContent = 'Le fichier d’invitation est téléchargé. Ouvre-le pour l’ajouter à Calendrier Apple. ✨';
+      calendarStatus.classList.add('show');
+    });
+  </script>
+</body>
+</html>
